@@ -6,3 +6,7 @@ backend/uploads/*
 !backend/uploads/.gitkeep
 !backend/uploads/*.pdf
 frontend/dist/
+.env.*
+!.env.example
+backend/uploads/*
+!backend/uploads/.gitkeep
