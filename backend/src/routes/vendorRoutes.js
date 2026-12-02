@@ -1,0 +1,10 @@
+import {Router} from 'express';
+import * as c from '../controllers/vendorController.js';
+import {protect} from '../middleware/auth.js';
+import {upload} from '../middleware/upload.js';
+import {asyncHandler} from '../utils/asyncHandler.js';
+const r=Router();r.use(protect);
+r.get('/dashboard',asyncHandler(c.dashboard));r.get('/notifications',asyncHandler(c.getNotifications));
+r.get('/',asyncHandler(c.listVendors));r.post('/',upload.fields([{name:'doc_incorporation',maxCount:1},{name:'doc_tax_certificate',maxCount:1},{name:'doc_bank_proof',maxCount:1},{name:'doc_address_proof',maxCount:1},{name:'doc_compliance',maxCount:1},{name:'doc_other',maxCount:3}]),asyncHandler(c.createVendor));
+r.get('/:id',asyncHandler(c.getVendor));r.get('/:id/documents/:documentId/download',asyncHandler(c.downloadDocument));r.get('/:id/activity',asyncHandler(c.vendorActivity));r.post('/:id/reverify',asyncHandler(c.reverifyVendor));r.patch('/:id/decision',asyncHandler(c.updateDecision));r.post('/:id/request-information',asyncHandler(c.requestInformation));r.post('/:id/documents',upload.fields([{name:'doc_incorporation',maxCount:1},{name:'doc_tax_certificate',maxCount:1},{name:'doc_bank_proof',maxCount:1},{name:'doc_address_proof',maxCount:1},{name:'doc_compliance',maxCount:1},{name:'doc_other',maxCount:3}]),asyncHandler(c.addDocuments));
+export default r;

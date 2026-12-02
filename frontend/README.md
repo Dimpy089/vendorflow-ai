@@ -1,0 +1,1 @@
+# VendorFlow frontend\n\nReact + Vite single-page application. Start the backend on port 5000, then run `npm install` and `npm run dev` from this directory. Vite proxies `/api` requests to the backend.\n

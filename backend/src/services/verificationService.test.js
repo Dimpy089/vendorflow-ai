@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {verifyVendor} from './verificationService.js';
+const base={legalName:'Northstar Components Private Limited',taxId:'06AABCU9603R1ZM',taxIdType:'GSTIN',bank:{accountHolder:'Northstar Components Private Limited',ifsc:'HDFC0001234'},documents:[{type:'incorporation'},{type:'tax_certificate'},{type:'bank_proof'}]};
+test('approves a complete and consistent submission',()=>{const r=verifyVendor({...base,_duplicateFound:false});assert.equal(r.status,'approved');assert.equal(r.score,100)});
+test('keeps submission pending when a required document is missing',()=>{const r=verifyVendor({...base,documents:base.documents.slice(0,2),_duplicateFound:false});assert.equal(r.status,'pending');assert.ok(r.issues.some(x=>x.code==='MISSING_BANK_PROOF'))});
+test('rejects a bank account holder mismatch',()=>{const r=verifyVendor({...base,bank:{...base.bank,accountHolder:'Different Trading Entity'},_duplicateFound:false});assert.equal(r.status,'rejected');assert.ok(r.issues.some(x=>x.code==='BANK_NAME_MISMATCH'))});
+test('rejects malformed GSTIN',()=>{const r=verifyVendor({...base,taxId:'NOT-A-GSTIN',_duplicateFound:false});assert.equal(r.status,'rejected');assert.ok(r.issues.some(x=>x.code==='INVALID_TAX_FORMAT'))});
+test('rejects an exact duplicate',()=>{const r=verifyVendor({...base,_duplicateFound:true});assert.equal(r.status,'rejected');assert.ok(r.issues.some(x=>x.code==='POSSIBLE_DUPLICATE'))});
